@@ -63,3 +63,35 @@ test('changing between new and existing stores removes the other branch from the
   assert.equal(steps(draft)[draft.index], 'products');
   assert.ok(!summary(draft).some(([label]) => label === 'Main improvement'));
 });
+
+function website(project, size, features = [], ownership = 'self', growth = []) {
+  let draft = { ...fresh(), type: 'website' };
+  for (const [key, value] of Object.entries({ project, size, features, ownership, growth })) draft = answer(draft, key, value);
+  return draft;
+}
+
+test('new websites and redesigns support every size, optional features and ownership choice', () => {
+  for (const project of ['new', 'redesign']) {
+    for (const size of ['landing', 'business', 'complex']) {
+      for (const ownership of ['self', 'managed']) {
+        for (const features of [[], ['bookings'], ['crm'], ['bookings', 'crm']]) {
+          const draft = website(project, size, features, ownership, ['whatsapp', 'seo']);
+          assert.equal(steps(draft)[draft.index], 'contact');
+          assert.equal(budget(draft).range, 'A tailored quote');
+          assert.equal(summary(draft)[0][1], project === 'new' ? 'New general website' : 'Redesign an existing website');
+          assert.ok(!summary(draft).some(([label]) => ['Products', 'Payment integration', 'Main improvement'].includes(label)));
+        }
+      }
+    }
+  }
+});
+
+test('optional extras may be skipped and changed choices remove outdated scope', () => {
+  const draft = website('new', 'business');
+  assert.deepEqual(summary(draft).filter(([label]) => ['Key features', 'Growth & marketing'].includes(label)).map(([, value]) => value), ['None selected', 'None selected']);
+  const changed = answer(draft, 'size', 'landing');
+  assert.deepEqual(changed.answers, { project: 'new', size: 'landing' });
+  assert.throws(() => answer(draft, 'features', 'bookings'), /Unknown option/);
+  assert.throws(() => answer(draft, 'features', ['fake']), /Unknown option/);
+  assert.throws(() => answer(draft, 'products', '1-10'), /Unknown question/);
+});

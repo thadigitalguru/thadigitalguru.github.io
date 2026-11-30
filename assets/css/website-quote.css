@@ -154,6 +154,7 @@
 }
 
 button.quote-option { justify-content: center; text-align: center; }
+button.quote-option-described { justify-content: flex-start; text-align: left; }
 .quote-option:hover { border-color: var(--accent-color); }
 .quote-option[aria-pressed="true"] { border-color: var(--accent-color); font-weight: 700; }
 .quote-option small { display: block; margin-top: .3rem; color: var(--text-secondary); font-size: .85rem; font-weight: 400; }
