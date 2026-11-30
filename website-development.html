@@ -1,0 +1,32 @@
+---
+layout: base
+title: Website Development — Get a Free Quote
+description: Plan your Shopify or WordPress website with Titus Kores. Answer a few questions about your project and prepare a clear brief for your free quote.
+css:
+  - /assets/css/website-quote.css
+js:
+  - /assets/js/website-quote.js
+---
+
+<main id="main" tabindex="-1" class="quote-page">
+  <div class="quote-wrap">
+    <a class="quote-return" href="{{ '/services.html#website-design' | relative_url }}"><span class="fas fa-arrow-left" aria-hidden="true"></span> All services</a>
+    <header class="quote-intro">
+      <p class="quote-kicker">Website development</p>
+      <p class="quote-label">Get a Free Quote</p>
+      <div id="quote-types" class="quote-types" aria-label="Project type" hidden></div>
+      <h1 id="quote-title">Build a Store That Actually Sells</h1>
+      <p id="quote-intro">Skip the back-and-forth. Answer a few simple questions, see your project summary, and bring a clear brief to a quick strategy call.</p>
+      <p id="quote-budget">Most Shopify stores I build range between <strong>KSh 65,000–120,000.</strong> Your final quote depends on the scope.</p>
+    </header>
+
+    <section id="quote-builder" class="quote-card" aria-label="Website quote builder" data-recipient="{{ site.author.email | escape }}" hidden>
+      <label id="quote-progress-label" class="quote-progress-label" for="quote-progress">Your project</label>
+      <progress id="quote-progress" max="1" value="0"></progress>
+      <button id="quote-back" class="quote-back" type="button" hidden><span class="fas fa-arrow-left" aria-hidden="true"></span> Back</button>
+      <div id="quote-step"></div>
+    </section>
+    <noscript><p>This quote builder needs JavaScript. <a href="mailto:{{ site.author.email }}?subject=Website%20development%20quote">Email me about your website</a> for a free quote.</p></noscript>
+    <p class="quote-help">Prefer to talk it through? <a href="mailto:{{ site.author.email }}?subject=Website%20development%20quote">Email me about your website.</a></p>
+  </div>
+</main>

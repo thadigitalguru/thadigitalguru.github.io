@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createRequire } from 'node:module';
+const { steps, answer, summary, budget, emailLink } = createRequire(import.meta.url)('../assets/js/website-quote.js');
+const fresh = () => ({ type: 'store', answers: {}, index: 0, email: '' });
+
+function newStore(platform = 'shopify') {
+  let draft = fresh();
+  for (const [key, value] of Object.entries({ platform, products: '10-25', payments: 'yes', emails: 'no', support: 'yes' })) draft = answer(draft, key, value);
+  return draft;
+}
+
+test('new stores collect every required choice before the estimate', () => {
+  const draft = newStore();
+  assert.equal(steps(draft)[draft.index], 'contact');
+  assert.deepEqual(summary(draft).map(([key]) => key), ['Project', 'Platform', 'Products', 'Payment integration', 'Automated email flows', 'Two-week support & training']);
+  assert.equal(budget(draft).range, 'KSh 65,000–120,000');
+  assert.match(budget(draft).note, /not a calculated or final quote/);
+  assert.equal(budget(newStore('wordpress')).range, 'A tailored quote');
+});
+
+test('backtracking keeps unchanged answers and clears stale choices after a change', () => {
+  const original = newStore();
+  const unchanged = answer({ ...original, index: 0 }, 'platform', 'shopify');
+  assert.deepEqual(unchanged.answers, original.answers);
+  const changed = answer(original, 'platform', 'wordpress');
+  assert.deepEqual(changed.answers, { platform: 'wordpress' });
+  assert.equal(changed.index, 1);
+  assert.throws(() => answer(original, 'platform', 'invented'), /Unknown option/);
+});
+
+test('project brief is encoded as one email body without extra headers', () => {
+  const draft = { ...newStore(), email: 'person+quote@example.com\nBcc: attacker@example.com' };
+  const url = new URL(emailLink('owner@example.com', draft));
+  assert.equal(url.pathname, 'owner@example.com');
+  assert.deepEqual([...url.searchParams.keys()], ['subject', 'body']);
+  assert.match(url.searchParams.get('body'), /Products: 10 – 25/);
+  assert.match(url.searchParams.get('body'), /Reply email: person\+quote@example.com/);
+});

@@ -1,0 +1,200 @@
+.quote-wrap {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 4vw, 4rem);
+}
+
+.quote-return,
+.quote-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--text-secondary);
+}
+
+.quote-intro {
+  max-width: 58rem;
+  margin-block: 1.5rem 2.5rem;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.quote-kicker {
+  margin-bottom: .75rem;
+  color: var(--accent-color);
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.quote-label {
+  font-size: 1.35rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.quote-intro h1 {
+  margin-block: 1rem;
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+  max-width: 23ch;
+}
+
+.quote-intro > p:not(.quote-label, .quote-kicker) {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.quote-types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: .3rem;
+  border: 1px solid var(--border-color);
+  border-radius: .85rem;
+  background: var(--bg-secondary);
+}
+
+.quote-page button,
+.quote-page input,
+.quote-page textarea {
+  font: inherit;
+}
+
+.quote-types button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: .5rem .85rem;
+  cursor: pointer;
+}
+
+.quote-types button[aria-pressed="true"] {
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.quote-card {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.3vw, 2.25rem);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--bg-secondary);
+}
+
+.quote-progress-label {
+  display: block;
+  margin: 0 0 .6rem;
+  color: var(--text-secondary);
+  font-size: .82rem;
+}
+
+.quote-card progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: .5rem;
+  margin-bottom: 1.25rem;
+  border: 0;
+  border-radius: 99rem;
+  overflow: hidden;
+  background: var(--border-color);
+}
+
+.quote-card progress::-webkit-progress-bar { background: transparent; }
+.quote-card progress::-webkit-progress-value { background: var(--accent-color); border-radius: 99rem; }
+.quote-card progress::-moz-progress-bar { background: var(--accent-color); border-radius: 99rem; }
+
+.quote-back {
+  padding: 0;
+  margin-bottom: .7rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quote-card h2 {
+  margin: .25rem 0 1.25rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.quote-card h2:focus { outline: none; }
+.quote-card h2:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 5px; }
+
+.quote-options {
+  display: grid;
+  gap: .75rem;
+}
+
+.quote-option {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--text-secondary);
+  border-radius: .9rem;
+  background: transparent;
+  color: var(--text-primary);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.quote-option { justify-content: center; text-align: center; }
+.quote-option:hover { border-color: var(--accent-color); }
+.quote-option[aria-pressed="true"] { border-color: var(--accent-color); font-weight: 700; }
+.quote-option small { display: block; margin-top: .3rem; color: var(--text-secondary); font-size: .85rem; font-weight: 400; }
+.quote-option input { flex: none; width: 1.2rem; height: 1.2rem; accent-color: var(--accent-color); }
+.quote-option:focus-within { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+.quote-card fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.quote-card legend { font-size: 1rem; color: var(--text-secondary); }
+.quote-note { color: var(--text-secondary); font-size: .9rem; }
+
+.quote-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1rem;
+  padding: .85rem 1rem;
+  border: 0;
+  border-radius: .9rem;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-weight: 750;
+  text-align: center;
+  cursor: pointer;
+}
+
+.quote-page .quote-primary:hover { background: var(--button-hover); color: var(--button-text); }
+.quote-card input[type="email"] { width: 100%; min-height: 50px; padding: .8rem; border: 1px solid var(--text-secondary); border-radius: .8rem; background: var(--bg-primary); color: var(--text-primary); }
+.quote-card input[aria-invalid="true"] { border-color: var(--accent-color); }
+.quote-error { margin-top: .5rem; }
+.quote-range { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 750; color: var(--accent-color); }
+.quote-summary { margin-block: 1.5rem; }
+.quote-summary > div { padding-block: .8rem; border-top: 1px solid var(--border-color); }
+.quote-summary dt { color: var(--text-secondary); font-size: .85rem; font-weight: 400; }
+.quote-summary dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.quote-copy { margin-top: 1rem; width: 100%; padding: .6rem; border: 1px solid var(--text-secondary); border-radius: .8rem; background: transparent; color: var(--text-primary); min-height: 44px; cursor: pointer; }
+.quote-help { margin: 1.5rem auto 0; max-width: 38rem; color: var(--text-secondary); font-size: .9rem; }
+.quote-card textarea { width: 100%; min-height: 14rem; margin-top: 1rem; background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--text-secondary); border-radius: .8rem; padding: .75rem; }
+.quote-page [hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .quote-wrap { width: min(100% - 2rem, 72rem); padding-top: 1rem; }
+  .quote-intro { margin-top: 1rem; }
+}
