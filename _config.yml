@@ -111,3 +111,4 @@ date_format: "%B %-d, %Y"
 # Site JavaScript
 site-js:
   - "/assets/js/theme.js"
+  - "/assets/js/services-nav.js"

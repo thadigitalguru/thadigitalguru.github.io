@@ -220,6 +220,59 @@ img {
   min-height: 44px;
 }
 
+.site-services {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.site-nav .site-services > a { padding-inline-end: .35rem; }
+
+.services-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .5rem;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.services-toggle[hidden] { display: none; }
+.services-toggle:hover,
+.services-toggle[aria-expanded="true"] { color: var(--accent-color); }
+
+.services-menu {
+  display: none;
+  position: absolute;
+  inset: 100% auto auto 0;
+  z-index: 100;
+  width: min(18rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: .5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: 0 .75rem 2rem rgb(0 0 0 / .18);
+  list-style: none;
+}
+
+.site-services[data-enhanced] .services-menu { position: fixed; inset: auto; }
+.site-services:not([data-enhanced]):is(:hover, :focus-within) .services-menu,
+.services-menu:is(:popover-open, [data-open="true"]) { display: block; }
+.site-nav .services-menu a { display: block; padding: .8rem; min-height: 44px; }
+.services-menu a:hover { background: var(--bg-primary); }
+
+@media (max-width: 600px) {
+  .site-nav { position: relative; }
+  .site-services:not([data-enhanced]) { position: static; }
+  .site-services:not([data-enhanced]) .services-menu { inset-inline: 0; width: 100%; }
+}
+
 @media (max-width: 600px) {
   .site-header .site-nav {
     order: 3;

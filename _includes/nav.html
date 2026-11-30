@@ -3,7 +3,19 @@
   {% assign current_url = page.url | replace: '/index.html', '/' %}
   <nav class="site-nav" aria-label="Main navigation">
     {% for link in site.navigation %}
+    {% if link.url == '/services.html' %}
+    <div class="site-services" data-services-nav>
+      <a href="{{ link.url | relative_url }}"{% if current_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      <button class="services-toggle" type="button" aria-label="Show services" aria-expanded="false" aria-controls="services-menu" popovertarget="services-menu" hidden><span aria-hidden="true">&#9662;</span></button>
+      <ul id="services-menu" class="services-menu" aria-label="Services">
+        <li><a href="{{ '/services.html#website-design' | relative_url }}">Website Development</a></li>
+        <li><a href="{{ '/services.html#seo-consulting' | relative_url }}">SEO Consulting</a></li>
+        <li><a href="{{ '/services.html#ai-automation' | relative_url }}">AI Tools &amp; Automation</a></li>
+      </ul>
+    </div>
+    {% else %}
     <a href="{{ link.url | relative_url }}"{% if current_url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {% endif %}
     {% endfor %}
   </nav>
   <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to light theme">

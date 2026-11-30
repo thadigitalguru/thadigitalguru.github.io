@@ -14,7 +14,11 @@ for (const page of pages) {
     const current = page === 'index.html' ? '/' : `/${page}`;
     assert.ok(navigation.includes(`href="${current}" aria-current="page"`), `${page}: current page is indicated`);
   }
-  assert.ok(!navigation.includes('hidden'), `${page}: navigation links remain available without JavaScript`);
+  assert.ok(!/<(?:a|nav)\b[^>]*\shidden(?:\s|=|>)/.test(navigation), `${page}: navigation links remain available without JavaScript`);
+  for (const service of ['website-design', 'seo-consulting', 'ai-automation']) {
+    assert.ok(navigation.includes(`href="/services.html#${service}"`), `${page}: service dropdown links to ${service}`);
+  }
+  assert.match(navigation, /aria-controls="services-menu"/, `${page}: service disclosure identifies its list`);
   assert.equal((html.match(/<footer class="site-footer">/g) ?? []).length, 1, `${page}: one shared site footer`);
   assert.equal((html.match(/src="\/assets\/js\/theme\.js\?/g) ?? []).length, 1, `${page}: one shared theme script`);
   assert.ok(html.includes('href="#main"'), `${page}: skip link is present`);
