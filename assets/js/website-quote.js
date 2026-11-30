@@ -7,6 +7,16 @@
       { value: 'shopify', label: 'Shopify' },
       { value: 'wordpress', label: 'WordPress / WooCommerce' },
     ] },
+    status: { title: 'Do you already have a Shopify or WordPress store?', label: 'Store', options: [
+      { value: 'new', label: 'I want to create a new store' },
+      { value: 'existing', label: 'I already have a store' },
+    ] },
+    improvement: { title: 'What would you like to improve in your store?', label: 'Main improvement', options: [
+      { value: 'sales', label: 'Increase sales/conversions' },
+      { value: 'design', label: 'Improve design/look' },
+      { value: 'speed', label: 'Improve speed/performance' },
+      { value: 'advice', label: 'Not sure (need expert help)' },
+    ] },
     products: { title: 'How many products does your store have?', label: 'Products', options: [
       { value: '1-10', label: '1 – 10' }, { value: '10-25', label: '10 – 25' },
       { value: '25-50', label: '25 – 50' }, { value: '50+', label: 'Above 50' },
@@ -20,8 +30,9 @@
     ] },
   };
 
-  function steps() {
-    return ['platform', 'products', 'payments', 'emails', 'support', 'contact', 'estimate'];
+  function steps(draft) {
+    const scope = draft.answers.status === 'existing' ? ['improvement'] : ['products', 'payments'];
+    return ['platform', 'status', ...scope, 'emails', 'support', 'contact', 'estimate'];
   }
 
   function answer(draft, key, value) {
@@ -34,22 +45,27 @@
     if (draft.answers[key] !== undefined && draft.answers[key] !== value) {
       for (const later of order.slice(order.indexOf(key) + 1)) delete answers[later];
     }
+    for (const saved of Object.keys(answers)) {
+      if (!steps({ ...draft, answers }).includes(saved)) delete answers[saved];
+    }
     return { ...draft, answers, index: order.indexOf(key) + 1 };
   }
 
   function summary(draft) {
-    return [['Project', 'New ecommerce store'], ...steps(draft).filter(key => questions[key] && draft.answers[key] !== undefined).map(key => {
+    const project = draft.answers.status === 'existing' ? 'Improve an existing ecommerce store' : 'New ecommerce store';
+    return [['Project', project], ...steps(draft).filter(key => key !== 'status' && questions[key] && draft.answers[key] !== undefined).map(key => {
       const option = questions[key].options.find(item => item.value === draft.answers[key]);
       return [questions[key].label, option.label];
     })];
   }
 
   function budget(draft) {
-    if (draft.answers.platform === 'shopify') return {
+    if (draft.answers.status !== 'existing' && draft.answers.platform === 'shopify') return {
       title: 'Your reference budget', range: 'KSh 65,000–120,000',
       note: 'This is the typical range for a new Shopify store, not a calculated or final quote. Your selected features, integrations and support will be scoped before pricing is confirmed. Platform subscriptions, hosting, paid themes, apps and third-party fees are separate.',
     };
-    return { title: 'Your project is ready to price', range: 'A tailored quote', note: 'WordPress / WooCommerce projects are priced after a scope review. Send this brief and I’ll confirm the work and cost before you commit. Hosting, plugins and third-party fees will be discussed separately.' };
+    const scope = draft.answers.status === 'existing' ? 'Existing-store improvements' : 'WordPress / WooCommerce projects';
+    return { title: 'Your project is ready to price', range: 'A tailored quote', note: `${scope} are priced after a scope review. Send this brief and I’ll confirm the work and cost before you commit. Hosting, plugins and third-party fees will be discussed separately.` };
   }
 
   function brief(draft) {
@@ -176,6 +192,11 @@
     content.replaceChildren();
     const order = steps(draft);
     const key = order[draft.index];
+    document.getElementById('quote-budget').textContent = draft.answers.status === 'existing'
+      ? 'Already have a store? Let’s focus on what needs to improve. I’ll confirm pricing after reviewing your brief.'
+      : draft.answers.platform === 'wordpress'
+        ? 'WordPress / WooCommerce: a store you can manage, with a quote tailored to your project.'
+        : 'Most new Shopify stores I build range between KSh 65,000–120,000. Your final quote depends on the scope.';
     progress.max = order.length;
     progress.value = draft.index + 1;
     progressLabel.textContent = key === 'estimate' ? 'Your project summary' : `Step ${draft.index + 1} of ${order.length - 1}`;

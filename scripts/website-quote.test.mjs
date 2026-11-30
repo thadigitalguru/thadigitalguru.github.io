@@ -6,7 +6,7 @@ const fresh = () => ({ type: 'store', answers: {}, index: 0, email: '' });
 
 function newStore(platform = 'shopify') {
   let draft = fresh();
-  for (const [key, value] of Object.entries({ platform, products: '10-25', payments: 'yes', emails: 'no', support: 'yes' })) draft = answer(draft, key, value);
+  for (const [key, value] of Object.entries({ platform, status: 'new', products: '10-25', payments: 'yes', emails: 'no', support: 'yes' })) draft = answer(draft, key, value);
   return draft;
 }
 
@@ -36,4 +36,30 @@ test('project brief is encoded as one email body without extra headers', () => {
   assert.deepEqual([...url.searchParams.keys()], ['subject', 'body']);
   assert.match(url.searchParams.get('body'), /Products: 10 – 25/);
   assert.match(url.searchParams.get('body'), /Reply email: person\+quote@example.com/);
+});
+
+test('every existing-store improvement skips new-store questions for both platforms', () => {
+  for (const platform of ['shopify', 'wordpress']) {
+    for (const improvement of ['sales', 'design', 'speed', 'advice']) {
+      let draft = fresh();
+      for (const [key, value] of Object.entries({ platform, status: 'existing', improvement, emails: 'yes', support: 'no' })) draft = answer(draft, key, value);
+      assert.equal(steps(draft)[draft.index], 'contact');
+      assert.ok(!steps(draft).includes('products'));
+      assert.ok(!steps(draft).includes('payments'));
+      assert.equal(budget(draft).range, 'A tailored quote');
+      assert.match(summary(draft)[0][1], /existing/);
+      assert.ok(summary(draft).some(([label]) => label === 'Main improvement'));
+    }
+  }
+});
+
+test('changing between new and existing stores removes the other branch from the brief', () => {
+  let draft = answer(newStore(), 'status', 'existing');
+  assert.deepEqual(draft.answers, { platform: 'shopify', status: 'existing' });
+  draft = answer(draft, 'improvement', 'design');
+  assert.ok(!summary(draft).some(([label]) => label === 'Products'));
+  draft = answer(draft, 'status', 'new');
+  assert.deepEqual(draft.answers, { platform: 'shopify', status: 'new' });
+  assert.equal(steps(draft)[draft.index], 'products');
+  assert.ok(!summary(draft).some(([label]) => label === 'Main improvement'));
 });
