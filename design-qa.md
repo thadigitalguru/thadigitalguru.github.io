@@ -21,6 +21,6 @@ All four journeys verified in the in-app browser: new store, existing store, new
 
 Full production verification passes: 11 automated tests, navigation, HTML-Proofer (20 pages, 86 links), structured-data syntax, sitemap and feed. Independent functional, security and quality reviewers all approved with no blocking defects. Unrelated SEO/automation content and existing local user edits preserved.
 
-Commercial limitation: this is a quote planner with the supplied Shopify reference budget. Calculated prices for other scopes and add-ons require the owner’s rates; automatic email requires a delivery service. Current UI explicitly requests a tailored quote and provides manual email/copy actions. No invented prices or delivery promises.
+Pricing update: the owner subsequently instructed “Use the same pricing.” Every project type now shows the same approved KSh 65,000–120,000 indicative range; no option-dependent surcharges are invented. The exact scope and price are confirmed before work starts. Updated tests cover this range for both platforms, existing stores, new websites and redesigns. Automatic email awaits the owner’s existing delivery-service details; manual email/copy remains available, with no sent-email claim.
 
 final result: passed

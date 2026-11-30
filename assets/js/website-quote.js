@@ -87,21 +87,15 @@
     })];
   }
 
-  function budget(draft) {
-    if (draft.type === 'website') return {
-      title: 'Your project is ready to price', range: 'A tailored quote',
-      note: 'Your website quote will cover the agreed pages and features. Send your brief for a scope review and confirmed price. Hosting, paid tools and any monthly maintenance will be agreed separately.',
+  function budget() {
+    return {
+      title: 'Your estimated project range', range: 'KSh 65,000–120,000',
+      note: 'This is an indicative range for your selected project. I’ll confirm the exact scope and price with you before work starts. Hosting, subscriptions, paid tools and ongoing maintenance will be agreed separately.',
     };
-    if (draft.answers.status !== 'existing' && draft.answers.platform === 'shopify') return {
-      title: 'Your reference budget', range: 'KSh 65,000–120,000',
-      note: 'This is the typical range for a new Shopify store, not a calculated or final quote. Your selected features, integrations and support will be scoped before pricing is confirmed. Platform subscriptions, hosting, paid themes, apps and third-party fees are separate.',
-    };
-    const scope = draft.answers.status === 'existing' ? 'Existing-store improvements' : 'WordPress / WooCommerce projects';
-    return { title: 'Your project is ready to price', range: 'A tailored quote', note: `${scope} are priced after a scope review. Send this brief and I’ll confirm the work and cost before you commit. Hosting, plugins and third-party fees will be discussed separately.` };
   }
 
   function brief(draft) {
-    const result = budget(draft);
+    const result = budget();
     return ['Website development inquiry', ...summary(draft).map(([label, value]) => `${label}: ${value}`), '', `${result.title}: ${result.range}`, result.note, '', `Reply email: ${draft.email || ''}`, '', 'My business / website URL:', 'My goal:', ''].join('\n');
   }
 
@@ -192,7 +186,7 @@
 
   function renderContact() {
     heading('Where should I reply with your quote?');
-    content.append(element('p', 'See your summary here first. Then email your brief to request a confirmed quote.', 'quote-note'));
+    content.append(element('p', 'See your estimate here first. Then email your brief to confirm the scope and price.', 'quote-note'));
     const form = element('form');
     form.setAttribute('aria-labelledby', 'quote-question');
     const label = element('label', 'Your email address (required)');
@@ -231,7 +225,7 @@
   }
 
   function renderEstimate() {
-    const result = budget(draft);
+    const result = budget();
     heading(result.title);
     content.append(element('p', result.range, 'quote-range'), element('p', result.note, 'quote-note'));
     const list = element('dl', null, 'quote-summary');
@@ -274,13 +268,7 @@
     const key = order[draft.index];
     for (const choice of types.querySelectorAll('button')) choice.setAttribute('aria-pressed', String(choice.dataset.projectType === draft.type));
     document.getElementById('quote-title').textContent = draft.type === 'website' ? 'Build a Website That Works for Your Business' : 'Build a Store That Actually Sells';
-    document.getElementById('quote-budget').textContent = draft.type === 'website'
-      ? 'A new website or a redesign: start with what you need. I’ll confirm a tailored quote after reviewing your brief.'
-      : draft.answers.status === 'existing'
-      ? 'Already have a store? Let’s focus on what needs to improve. I’ll confirm pricing after reviewing your brief.'
-      : draft.answers.platform === 'wordpress'
-        ? 'WordPress / WooCommerce: a store you can manage, with a quote tailored to your project.'
-        : 'Most new Shopify stores I build range between KSh 65,000–120,000. Your final quote depends on the scope.';
+    document.getElementById('quote-budget').textContent = 'Estimated project budget: KSh 65,000–120,000. Your final quote depends on the agreed scope.';
     progress.max = order.length;
     progress.value = draft.index + 1;
     progressLabel.textContent = key === 'estimate' ? 'Your project summary' : `Step ${draft.index + 1} of ${order.length - 1}`;

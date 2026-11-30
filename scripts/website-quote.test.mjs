@@ -15,8 +15,8 @@ test('new stores collect every required choice before the estimate', () => {
   assert.equal(steps(draft)[draft.index], 'contact');
   assert.deepEqual(summary(draft).map(([key]) => key), ['Project', 'Platform', 'Products', 'Payment integration', 'Automated email flows', 'Two-week support & training']);
   assert.equal(budget(draft).range, 'KSh 65,000–120,000');
-  assert.match(budget(draft).note, /not a calculated or final quote/);
-  assert.equal(budget(newStore('wordpress')).range, 'A tailored quote');
+  assert.match(budget(draft).note, /confirm the exact scope and price/);
+  assert.equal(budget(newStore('wordpress')).range, 'KSh 65,000–120,000');
 });
 
 test('backtracking keeps unchanged answers and clears stale choices after a change', () => {
@@ -46,7 +46,7 @@ test('every existing-store improvement skips new-store questions for both platfo
       assert.equal(steps(draft)[draft.index], 'contact');
       assert.ok(!steps(draft).includes('products'));
       assert.ok(!steps(draft).includes('payments'));
-      assert.equal(budget(draft).range, 'A tailored quote');
+      assert.equal(budget(draft).range, 'KSh 65,000–120,000');
       assert.match(summary(draft)[0][1], /existing/);
       assert.ok(summary(draft).some(([label]) => label === 'Main improvement'));
     }
@@ -77,7 +77,7 @@ test('new websites and redesigns support every size, optional features and owner
         for (const features of [[], ['bookings'], ['crm'], ['bookings', 'crm']]) {
           const draft = website(project, size, features, ownership, ['whatsapp', 'seo']);
           assert.equal(steps(draft)[draft.index], 'contact');
-          assert.equal(budget(draft).range, 'A tailored quote');
+          assert.equal(budget(draft).range, 'KSh 65,000–120,000');
           assert.equal(summary(draft)[0][1], project === 'new' ? 'New general website' : 'Redesign an existing website');
           assert.ok(!summary(draft).some(([label]) => ['Products', 'Payment integration', 'Main improvement'].includes(label)));
         }
